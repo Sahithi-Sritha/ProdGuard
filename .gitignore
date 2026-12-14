@@ -14,3 +14,7 @@ shots/
 
 # npm error logs
 npm-debug.log*
+
+# env files (secrets — never commit)
+.env*.local
+.env

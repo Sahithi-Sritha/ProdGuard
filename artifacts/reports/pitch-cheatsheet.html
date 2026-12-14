@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PulseGuard — Pitch Cheat Sheet (Petroleum Refinery)</title>
+<style>
+  :root{--bg:#08090a;--panel:#0f1011;--surface:#191a1b;--border:rgba(255,255,255,.08);--sub:rgba(255,255,255,.05);--ink:#f7f8f8;--ink2:#d0d6e0;--muted:#8a8f98;--faint:#62666d;--accent:#7170ff;--ok:#10b981;--warn:#d9a542;--bad:#e06c5f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink2);font:14px/1.6 Inter,system-ui,sans-serif;padding:32px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-size:24px;font-weight:510;letter-spacing:-.5px;color:var(--ink)}
+  .sub{color:var(--muted);font-size:13px;margin:4px 0 26px}
+  .card{background:var(--panel);border:1px solid var(--sub);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+  h2{font-size:11px;font-weight:590;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .say{background:var(--surface);border:1px solid var(--sub);border-radius:8px;padding:12px 16px;font-size:14.5px;color:var(--ink);line-height:1.55;margin-top:8px}
+  .say::before{content:"\201C";color:var(--accent);font-size:22px;line-height:0;margin-right:6px;vertical-align:-6px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;color:var(--faint);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;padding:6px 10px;border-bottom:1px solid var(--sub)}
+  td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top}
+  td:first-child{color:var(--ink);font-weight:590;white-space:nowrap}
+  ul{margin:8px 0 0 18px}li{margin-bottom:5px}
+  .tag{display:inline-block;font-size:10.5px;padding:2px 9px;border-radius:99px;border:1px solid var(--border);color:var(--muted);margin-right:6px}
+  .g{color:var(--ok)} .b{color:var(--bad)}
+  .kv{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;font-size:13.5px}
+  .kv b{color:var(--ink)}
+  @media print{body{background:#fff;color:#111}.card,.say{border-color:#ddd;background:#fafafa}.say{color:#111}h1{color:#111}.sub,.muted{color:#555}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>⚡ PulseGuard — Pitch Cheat Sheet (Petroleum Refinery)</h1>
+  <div class="sub">Everything you need to say, in order. Print it or keep it open next to the demo.</div>
+
+  <div class="card">
+    <h2>1 · The plant we built it for (answer the "what kind of plant?" question)</h2>
+    <div class="kv">
+      <span><b>Type</b></span><span>A <b>petroleum refinery</b> — continuous-process plant, 24/7 operations</span>
+      <span><b>Process units</b></span><span>4 units — <b>Crude Distillation Unit</b> (CDU), <b>Diesel Hydrotreater</b> (DHT), <b>Naphtha Reformer</b>, <b>Distillate Blending</b></span>
+      <span><b>Equipment</b></span><span>9 critical items — crude feed pump, preheat exchanger, atmospheric column, feed filter skid, reaction furnace, hydrogen compressor, reforming reactor, recycle compressor, product filter skid</span>
+      <span><b>Why this niche</b></span><span>Refinery stages <b>feed each other</b>: a clogged filter starves the furnace, a starved furnace trips the compressor, the compressor trip takes the hydrotreater down. Disruptions cascade — early detection is worth far more than in a discrete factory. Refinery downtime is measured in lakhs per hour; off-spec cargo means re-blending or flaring.</span>
+      <span><b>Disruption types</b></span><span>Filter differential-pressure trips (fouling/clogging) · furnace tube fouling · hydrogen makeup shortfall · off-spec crude slate · compressor vibration trips · pump seal leaks · column flooding · crew shortfalls</span>
+      <span><b>Data</b></span><span>Synthetic by design (problem statement explicitly allows it) — mirrors what a real refinery DCS/MES + maintenance + lab system emits</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2 · Open with this (30 seconds)</h2>
+    <div class="say">A refinery is a chain of continuous processes — distillation, hydrotreating, reforming, blending — and every stage feeds the next. When a feed filter clogs, the furnace runs lean, the compressor trips, and the diesel cargo goes off-spec — one disruption becomes four by dinner. The problem isn't that refineries lack dashboards. It's that dashboards tell you what already happened. Nobody tells you at 9 AM that the filter will trip the unit at 6 PM, or what to do about it. That's the gap PulseGuard closes.</div>
+  </div>
+
+  <div class="card">
+    <h2>3 · The six early signals we watch (say them fast, they show command)</h2>
+    <ul>
+      <li><b>Trip frequency</b> — downtime events in 24h vs. the unit's own baseline</li>
+      <li><b>Trip trend</b> — hours down today vs. yesterday</li>
+      <li><b>Spec drift</b> — off-spec rate last 4h vs. baseline (sulfur, octane, distillation)</li>
+      <li><b>Hydrogen runway</b> — makeup availability vs. next delivery ETA</li>
+      <li><b>Crew gap</b> — required vs. assigned on the next shift</li>
+      <li><b>Cargo pressure</b> — priority of what's committed on that unit</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4 · The three intelligence claims (one line each)</h2>
+    <table>
+      <tr><td>Explainable</td><td>Every risk score decomposes into its factor contributions — we can show you exactly why the Diesel Hydrotreater is at 66. Refinery teams won't act on numbers they can't interrogate.</td></tr>
+      <tr><td>Impact-ranked</td><td>risk × throughput × product value × cargo priority = <b>$ exposure per shift</b>. The loudest alarm is not always the expensive one.</td></tr>
+      <tr><td>Role-aware</td><td>Manager decides (dollars, heatmap, escalations) · Supervisor acts (why + 3 actions + escalate) · Maintenance fixes (equipment ranking, stress anomaly flags, work orders).</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>5 · Demo narration (while clicking)</h2>
+    <table>
+      <tr><td>0:00</td><td>Login → Refinery Manager. "Calm refinery, everything green — but notice we rank by dollars, not alarm count."</td></tr>
+      <tr><td>0:20</td><td>Fast-forward a few hours. "The feed filter skid on the Diesel Hydrotreater just tripped — differential-pressure excursion from fouling. Toast notification, event stream logged it, heatmap cell warms up. Live."</td></tr>
+      <tr><td>0:40</td><td>"It trips again. And again. Equipment stress is 4.9σ above baseline — that's the anomaly detector catching the fouling signature before it becomes a shutdown."</td></tr>
+      <tr><td>1:00</td><td>"Meanwhile hydrogen runway is falling below the delivery ETA — stock-out projected before the trailer arrives. The hydrotreater jumps to #1: $14,336 per shift exposure, ranked by impact."</td></tr>
+      <tr><td>1:20</td><td>Switch to Supervisor. "Alert already fired with the why-breakdown and three recommended actions. Acknowledge → escalate."</td></tr>
+      <tr><td>1:40</td><td>Manager sees the escalation. "Forecast: ~4,600 bbl shortfall if nothing changes. Maintenance creates the work order — backwash or filter change, priority inherited from business impact."</td></tr>
+      <tr><td>2:00</td><td><b>Close:</b> "A traditional dashboard shows this shortfall at end of shift. We showed it at 9 AM — with the cause, the cost, and the options."</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>6 · Judge Q&amp;A — the six you WILL get</h2>
+    <table>
+      <tr><td>"Is it real ML?"</td><td>Statistical layer by design: z-score anomaly detection on equipment stress, weighted multi-factor risk model, EWMA + linear-trend forecast. With 2 hours and no plant history, an unexplainable trained model is <i>worse</i> than an explainable one. The architecture has a slot where a trained model drops in — UI unchanged.</td></tr>
+      <tr><td>"Why refinery, why niche down?"</td><td>Because cascading continuous processes are where early warning pays the most — discrete factories lose a shift; refineries lose a cargo, plus flaring and re-blending. The method (signals → explainable score → $ impact → role actions) is identical; the vocabulary and disruption physics are refinery-specific.</td></tr>
+      <tr><td>"Why synthetic data?"</td><td>The problem statement explicitly permits it. It makes the demo deterministic, and every score on screen is computed live from the streaming data — advance the clock and watch it move.</td></tr>
+      <tr><td>"Backend / persistence?"</td><td>Supabase: auth is live through Supabase now; the Postgres schema for all event streams is documented in the README, and the store is a single swap-in seam.</td></tr>
+      <tr><td>"Business value?"</td><td>Point at the impact board: $14.3k exposure on one unit caught ~8 hours before the hydrogen stock-out. Multiply by 4 units × 365 days — and by what an unplanned hydrotreater shutdown actually costs per day.</td></tr>
+      <tr><td>"What's next?"</td><td>Real DCS/historian feeds (OPC-UA), history persistence for trend learning, refinery-specific models (fouling-rate prediction, RUL on filters), per-user roles in a profiles table.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>7 · Say / don't say</h2>
+    <p><span class="tag b">don't say</span> "we faked the ML" · "it's just mock data" · "factory/factory-floor" (it's a refinery now) · "dashboard" as the product (it's an early-warning system)</p>
+    <p style="margin-top:6px"><span class="tag g">do say</span> "continuous-process refinery" · "cascading disruptions" · "explainable statistical intelligence over streaming data — by design" · "every alert carries its cause, its cost, and its actions"</p>
+  </div>
+
+  <div class="card">
+    <h2>8 · If you only remember three sentences</h2>
+    <div class="say">In a refinery, one disruption becomes four by dinner — PulseGuard catches it while it's still one.</div>
+    <div class="say" style="margin-top:8px">Every risk carries its cause, its dollar impact, and the actions that change the outcome.</div>
+    <div class="say" style="margin-top:8px">A traditional dashboard shows this shortfall at end of shift. We showed it at 9 AM.</div>
+  </div>
+</div>
+</body>
+</html>

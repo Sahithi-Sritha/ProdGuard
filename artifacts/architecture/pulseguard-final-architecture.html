@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PulseGuard — Final Architecture</title>
+<style>
+  :root{
+    --bg:#0f1420; --panel:#161d2e; --panel2:#1c2438; --line:#2a3550; --ink:#e8edf7; --muted:#8fa0bf;
+    --blue:#4f8ff7; --green:#3ecf8e; --amber:#f5a524; --red:#f0564a; --violet:#a78bfa; --cyan:#22d3ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:14px/1.6 'Segoe UI',system-ui,sans-serif;padding:30px}
+  .wrap{max-width:1150px;margin:0 auto}
+  h1{font-size:22px} .sub{color:var(--muted);font-size:13px;margin:4px 0 24px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+  h2{font-size:15px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:12px}
+  .stack{display:flex;flex-direction:column}
+  .layer{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:13px 18px;display:flex;gap:16px;align-items:flex-start}
+  .layer .n{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:2px 9px;white-space:nowrap;margin-top:2px}
+  .layer b.t{font-size:14.5px}
+  .layer .chips{margin-top:6px}
+  .chip{display:inline-block;font-size:11.5px;padding:3px 10px;border-radius:99px;margin:2px 4px 2px 0}
+  .dn{color:var(--muted);text-align:center;padding:4px;font-size:14px}
+  .dn small{font-size:11px;display:block;color:#5f719a}
+  .c-cyan{background:#22d3ee1e;color:var(--cyan)} .c-green{background:#3ecf8e1e;color:var(--green)}
+  .c-blue{background:#4f8ff71e;color:var(--blue)} .c-amber{background:#f5a5241e;color:var(--amber)}
+  .c-violet{background:#a78bfa1e;color:var(--violet)} .c-red{background:#f0564a1e;color:#ff8d84}
+  .live{position:absolute;right:16px;top:12px;font-size:10.5px;border:1px solid #3ecf8e66;color:var(--green);border-radius:99px;padding:2px 10px}
+  .layerwrap{position:relative}
+  .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+  .role{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-align:center}
+  .role .e{font-size:22px} .role b{display:block;font-size:13px;margin:4px 0 2px}
+  .role span{font-size:11.5px;color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .note{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--muted);font-size:12.5px}
+  .note b{color:var(--ink)} ul{margin:6px 0 0 18px} li{margin-bottom:3px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  th{color:var(--muted);text-transform:uppercase;font-size:10px;letter-spacing:.1em;text-align:left;padding:6px 9px;border-bottom:1px solid var(--line)}
+  td{padding:6px 9px;border-bottom:1px solid #223052}
+  @media(max-width:850px){.two,.roles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>⚡ PulseGuard — Final Architecture</h1>
+  <div class="sub">AI-Enabled Production Disruption Early Warning System · mock data streaming live · every layer below is implemented in the working build</div>
+
+  <section>
+    <h2>End-to-end data &amp; intelligence flow</h2>
+    <div class="stack">
+      <div class="layerwrap">
+        <div class="layer" style="border-left:3px solid var(--cyan)">
+          <span class="n">LAYER 1</span>
+          <div>
+            <b class="t">Synthetic Plant Data Generator</b>
+            <div class="chips"><span class="chip c-cyan">Machine status</span><span class="chip c-cyan">Production logs</span><span class="chip c-cyan">Maintenance records</span><span class="chip c-cyan">Quality inspections</span><span class="chip c-cyan">Materials</span><span class="chip c-cyan">Workforce / shifts</span><span class="chip c-cyan">Orders &amp; demand</span></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">Emits 1 simulated plant-hour every 6 seconds. Scripted disruption stories injected: machine breakdowns, material stock-outs, quality drift, staffing gaps — so the plant visibly "comes alive" during the demo.</div>
+          </div>
+        </div>
+        <span class="live">● STREAMING</span>
+      </div>
+      <div class="dn">▼ raw event rows<small>every event is persisted — audit-ready</small></div>
+
+      <div class="layerwrap">
+        <div class="layer" style="border-left:3px solid var(--green)">
+          <span class="n">LAYER 2</span>
+          <div>
+            <b class="t">Data Processing</b>
+            <div class="chips"><span class="chip c-green">Timestamp cleaning</span><span class="chip c-green">Downtime-reason normalization</span><span class="chip c-green">Feature engineering</span><span class="chip c-green">Sliding time-series windows</span><span class="chip c-green">Line / machine rollup</span></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">Raw rows → 6 rolling indicators per machine &amp; line: downtime frequency vs 7-day baseline, downtime trend, defect-rate drift, material runway vs delivery ETA, crew gap, order pressure.</div>
+          </div>
+        </div>
+        <span class="live">● PER TICK</span>
+      </div>
+      <div class="dn">▼ risk indicator vectors</div>
+
+      <div class="layerwrap">
+        <div class="layer" style="border-left:3px solid var(--blue)">
+          <span class="n">LAYER 3</span>
+          <div>
+            <b class="t">ML Intelligence Engine</b>
+            <div class="chips"><span class="chip c-blue">Anomaly detection — vibration z-score σ</span><span class="chip c-blue">Risk prediction — weighted multi-factor model</span><span class="chip c-blue">Trend forecasting — EWMA + linear slope</span><span class="chip c-blue">Root-cause hints — factor decomposition</span></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">Statistical learning over streaming features: anomalies flagged at ≥2σ, risk scored 0–100 with every point decomposable to its source factor (no black box — this is the root-cause layer), 24h forward projection of downtime and output shortfall.</div>
+          </div>
+        </div>
+        <span class="live">● RECOMPUTED LIVE</span>
+      </div>
+      <div class="dn">▼ risk scores · anomaly flags · forecasts</div>
+
+      <div class="layerwrap">
+        <div class="layer" style="border-left:3px solid var(--amber)">
+          <span class="n">LAYER 4</span>
+          <div>
+            <b class="t">Decision Intelligence</b>
+            <div class="chips"><span class="chip c-amber">Impact scoring — risk × throughput × unit value × order priority</span><span class="chip c-amber">Risk prioritization</span><span class="chip c-amber">Recommended actions</span><span class="chip c-amber">Escalation workflow</span></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">Alerts ranked by business impact ($/shift), not chronology. Lifecycle: NEW → ACKNOWLEDGED → ESCALATED → RESOLVED, with full audit trail. Threshold rules auto-raise alerts the moment risk crosses the line.</div>
+          </div>
+        </div>
+        <span class="live">● AUTO-TRIGGERED</span>
+      </div>
+      <div class="dn">▼ ranked alerts + action checklists + impact figures</div>
+
+      <div class="layerwrap">
+        <div class="layer" style="border-left:3px solid var(--violet)">
+          <span class="n">LAYER 5</span>
+          <div>
+            <b class="t">LLM Explanation Layer</b>
+            <div class="chips"><span class="chip c-violet">Natural-language explanations</span><span class="chip c-violet">Action summaries</span><span class="chip c-violet">Root-cause narrative</span></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">Turns the indicator vector into plain language: "Palletizer 2 scores 62/100 — driven by downtime frequency (25 pts) and trend (15 pts). Material runway 9.3h vs delivery in 10h. Expect ~4,600 units shortfall. Impact $15,872." Template engine in the build; LLM API is a drop-in swap on the same input contract.</div>
+          </div>
+        </div>
+      </div>
+      <div class="dn">▼ REST / JSON · 3s live polling (Supabase Realtime channels as drop-in upgrade)</div>
+
+      <div class="layerwrap">
+        <div class="layer" style="border-left:3px solid var(--red)">
+          <span class="n">LAYER 6</span>
+          <div style="flex:1">
+            <b class="t">PulseGuard Dashboard</b>
+            <div class="roles">
+              <div class="role"><div class="e">🏭</div><b>Plant Manager</b><span>risk heatmap · $ impact board · escalations · 24h trends</span></div>
+              <div class="role"><div class="e">👷</div><b>Production Supervisor</b><span>live alert feed · why-breakdown · action checklists · acknowledge / escalate</span></div>
+              <div class="role"><div class="e">🔧</div><b>Maintenance Team</b><span>machine health ranking · anomaly badges · vibration trends · work orders</span></div>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:8px">Role-based views over one shared intelligence core. Toast notifications push every new disruption, alert and escalation to whichever role is on screen. Graphs and heatmaps move as the data lands.</div>
+          </div>
+        </div>
+        <span class="live">● REAL-TIME</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Persistence — Supabase backend</h2>
+    <div class="two">
+      <div class="note">
+        <b>What's stored (every stream, not just snapshots)</b>
+        <ul>
+          <li>Raw ingestion: downtime_events, production_logs, quality_inspections, materials, shifts, orders, issue_notes</li>
+          <li>Derived: risks (score + contributions JSONB), alerts + alert_history (audit trail), work_orders, events (live stream)</li>
+        </ul>
+      </div>
+      <div class="note">
+        <b>How it plugs in</b>
+        <ul>
+          <li>In-memory store today; <code>lib/store.ts</code> is the single persistence seam</li>
+          <li>Full Postgres schema documented in project <b>README.md</b> — tables map 1:1 to the generator's streams</li>
+          <li>Upgrade path: swap 3s polling for Supabase Realtime channels — UI code unchanged</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What judges see in 90 seconds</h2>
+    <table>
+      <tr><th>t</th><th>What happens on screen</th><th>Which layer it proves</th></tr>
+      <tr><td>0s</td><td>Manager heatmap is green; event stream shows routine production rows landing</td><td>1 · 2</td></tr>
+      <tr><td>~15s</td><td>Palletizer 2 goes DOWN — toast fires; event stream logs it; heatmap cell warms</td><td>1 → 6</td></tr>
+      <tr><td>~30s</td><td>Anomaly badge: vibration 2.3σ; risk score climbs; forecast curve steepens</td><td>3</td></tr>
+      <tr><td>~45s</td><td>Alert auto-raised, ranked #1 by $ impact; supervisor toasts it</td><td>4</td></tr>
+      <tr><td>~60s</td><td>Explanation card narrates cause → impact → actions; supervisor acknowledges &amp; escalates</td><td>5 · 4</td></tr>
+      <tr><td>~75s</td><td>Manager sees escalation; maintenance creates the work order; graphs show the whole curve</td><td>6</td></tr>
+    </table>
+  </section>
+</div>
+</body>
+</html>

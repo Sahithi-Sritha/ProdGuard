@@ -1,5 +1,13 @@
 # ⚡ ProdGuard — AI-Enabled Petroleum Refinery Early Warning System
 
+**Mission.** ProdGuard is an AI-enabled production disruption early warning system for petroleum
+refineries and petroleum manufacturing plants. The challenge it solves: help plant teams identify
+**early signals of disruption** across multiple operational inputs — equipment, product quality,
+hydrogen and material supply, workforce, cargo commitments — and **prioritize them by business
+impact**. It combines **predictive insights, contextual reasoning, and decision support** to guide
+plant teams **before issues become critical**. The outcome: faster intervention, better
+prioritization, improved production continuity.
+
 Manufacturing PS1 hackathon build. **Mock data streams in automatically**, disruptions fire,
 alerts are raised, and three role dashboards update live (3s polling). No trained ML models —
 the "ML Intelligence Engine" is a transparent statistical layer: z-score anomaly detection,

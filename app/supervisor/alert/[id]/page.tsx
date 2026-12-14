@@ -2,6 +2,22 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useJson, post } from "@/components/useJson";
+
+function AiExplanation({ riskId }: { riskId: string }) {
+  const ai = useJson<{ explanation: string; source: string; disruption: { label: string } | null }>(`/api/explain/${riskId}`, 15000);
+  if (!ai) return null;
+  return (
+    <div style={{ marginTop: 14 }}>
+      <h2>AI explanation
+        <span className="badge accent" style={{ marginLeft: 8 }}>
+          {ai.source === "gemini" ? "⚡ Gemini" : "rule-based"}
+        </span>
+        {ai.disruption && <span className="badge hot" style={{ marginLeft: 6 }}>{ai.disruption.label}</span>}
+      </h2>
+      <p style={{ fontSize: 13.5, color: "var(--ink2)" }}>{ai.explanation}</p>
+    </div>
+  );
+}
 import { ScoreChip, StatusBadge, ContributionBars, usd } from "@/components/ui";
 import { Alert } from "@/lib/types";
 
@@ -29,6 +45,7 @@ export default function AlertDetail() {
         <div className="card">
           <h2>What the system sees</h2>
           <p style={{ fontSize: 13.5 }}>{a.explanation}</p>
+          <AiExplanation riskId={a.riskId} />
           <h2 style={{ marginTop: 14 }}>Recommended actions</h2>
           {a.checklist.map((c, i) => (
             <label key={i} className="check">

@@ -36,6 +36,7 @@ export type Risk = {
   actions: string[];
   drivers: RiskDrivers;
   anomaly: { metric: string; sigma: number } | null;
+  disruption: { type: string; label: string } | null;
   history: { h: number; score: number }[];
 };
 

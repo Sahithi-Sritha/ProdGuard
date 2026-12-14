@@ -23,6 +23,30 @@ export const MACHINES = [
   { id: "F-401", lineId: "D", name: "Product Filter Skid" },
 ];
 
+// Dominant failure mode per equipment item — drives the refinery disruption taxonomy.
+// fouling: filters & exchangers clog/foul gradually · degradation: rotating & reactor equipment
+// process: column/process upsets
+export const FAILURE_MODE: Record<string, string> = {
+  "P-101": "degradation",
+  "E-101": "fouling",
+  "C-101": "process",
+  "F-201": "fouling",
+  "H-201": "fouling",
+  "K-201": "degradation",
+  "R-301": "degradation",
+  "K-301": "degradation",
+  "F-401": "fouling",
+};
+
+export const DISRUPTION_CLASSES: Record<string, { type: string; label: string; playbook: string }> = {
+  FOULING: { type: "FOULING", label: "Fouling / clogging", playbook: "Backwash or replace filter elements; schedule exchanger decoke before dP limits trip the unit" },
+  DEGRADATION: { type: "DEGRADATION", label: "Equipment degradation", playbook: "Condition-check bearings and seals; pre-stage spares and open a maintenance window before failure" },
+  PROCESS: { type: "PROCESS", label: "Process upset", playbook: "Stabilize column conditions; check reflux and feed temperature before flooding escalates" },
+  SUPPLY: { type: "SUPPLY", label: "Hydrogen / feed supply shortfall", playbook: "Expedite hydrogen trailer or feed cargo; re-sequence to lower-consumption operation" },
+  SPEC: { type: "SPEC", label: "Off-spec product deviation", playbook: "Hold off-spec product in surge; increase lab sampling; adjust crude slate or blending ratio" },
+  STAFFING: { type: "STAFFING", label: "Crew shortfall", playbook: "Call in standby operators; rebalance crew across units; authorize overtime to protect the cargo" },
+};
+
 const REASONS = [
   "Filter differential-pressure trip",
   "Furnace tube fouling",

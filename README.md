@@ -13,6 +13,32 @@ alerts are raised, and three role dashboards update live (3s polling). No traine
 the "ML Intelligence Engine" is a transparent statistical layer: z-score anomaly detection,
 weighted multi-factor risk scoring, EWMA + linear-trend forecasting. Every number is explainable.
 
+## Refinery disruption taxonomy
+
+Every alert is classified into an industry disruption class from its dominant risk factor plus the
+equipment's real failure mode (filters and exchangers foul; rotating and reactor equipment
+degrades; columns upset). Each class carries an action playbook:
+
+| Class | Trigger | Playbook |
+|---|---|---|
+| FOULING | trips on filter skids / exchangers / furnace | backwash or replace elements; schedule decoke before dP trips the unit |
+| DEGRADATION | trips on pumps, compressors, reactor | condition-check bearings/seals; pre-stage spares, open maintenance window |
+| PROCESS | column upset dominant | stabilize column conditions; check reflux and feed temperature |
+| SUPPLY | hydrogen/material runway dominant | expedite trailer or cargo; re-sequence to lower-consumption operation |
+| SPEC | off-spec rate dominant | hold product in surge; increase lab sampling; adjust crude slate |
+| STAFFING | crew gap dominant | call in standby operators; rebalance crew; authorize overtime |
+
+## Gemini explanation layer
+
+The `/api/explain/[riskId]` endpoint calls **Gemini** (`gemini-2.0-flash` by default) with a
+*grounded* prompt — only computed facts from the risk engine go in, so the model phrases the
+situation but cannot invent numbers. Set:
+
+```
+GEMINI_API_KEY=...        # optional — without it the rule-based template explanation is used
+GEMINI_MODEL=gemini-2.0-flash   # optional override
+```
+
 ## Auth — Supabase
 
 Dashboards sit behind Supabase email/password auth (`@supabase/supabase-js`). Set:

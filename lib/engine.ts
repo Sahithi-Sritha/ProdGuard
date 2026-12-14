@@ -1,4 +1,4 @@
-import { Dataset, LINES, MACHINES, lineDownFrac, defectRate, runwayAt, fmtHour, HOURS } from "./simulate";
+import { Dataset, LINES, MACHINES, FAILURE_MODE, DISRUPTION_CLASSES, lineDownFrac, defectRate, runwayAt, fmtHour, HOURS } from "./simulate";
 import { Risk, Contribution, RiskLevel, RiskDrivers } from "./types";
 import { clamp01 } from "./rng";
 
@@ -95,6 +95,29 @@ function vibrationSigma(ds: Dataset, machineId: string, now: number) {
   return (series[Math.max(0, now - 1)] - mean) / std;
 }
 
+/** Refinery disruption taxonomy: classify a risk into an industry disruption class
+ *  from its dominant factor + the equipment's real failure mode, with an action playbook. */
+export function classifyDisruption(riskId: string, contributions: Contribution[]): { type: string; label: string } | null {
+  const isMachine = riskId.startsWith("machine-");
+  const subjectId = isMachine ? riskId.slice(8) : riskId.slice(5);
+  const machine = isMachine ? MACHINES.find((m) => m.id === subjectId) : null;
+  const top = [...contributions].sort((a, b) => b.value * b.weight - a.value * a.weight)[0];
+  let cls: string;
+  if (top.key === "material") cls = "SUPPLY";
+  else if (top.key === "quality") cls = "SPEC";
+  else if (top.key === "workforce") cls = "STAFFING";
+  else if (top.key === "downtime" || top.key === "trend") {
+    const mode = isMachine ? FAILURE_MODE[subjectId] : "fouling"; // lines inherit worst-case
+    cls = mode === "fouling" ? "FOULING" : mode === "process" ? "PROCESS" : "DEGRADATION";
+  } else cls = "DEGRADATION";
+  const d = DISRUPTION_CLASSES[cls];
+  return { type: d.type, label: d.label };
+}
+
+export function playbookFor(type: string): string | null {
+  return DISRUPTION_CLASSES[type]?.playbook ?? null;
+}
+
 function forecastFor(ds: Dataset, now: number, lineId: string) {
   const series: number[] = [];
   for (let h = Math.max(0, now - 12); h < now; h++) series.push(lineDownFrac(ds, lineId, h));
@@ -172,7 +195,7 @@ export function computeRisks(ds: Dataset, now: number): Risk[] {
       score, level: level(score), contributions, impactUSD: Math.round(impact), forecast: fc,
       explanation: explain(contributions, drivers, `Line ${l.id} (${l.name})`, l.name, score, fc.shortfallUnits, impact),
       actions: actionsFor(contributions, drivers, `Line ${l.id}`),
-      drivers, anomaly: null, history,
+      drivers, anomaly: null, disruption: classifyDisruption(id, contributions), history,
     });
   }
 
@@ -193,10 +216,10 @@ export function computeRisks(ds: Dataset, now: number): Risk[] {
       id, kind: "machine", subjectId: m.id, subjectName: `${m.name} (${m.id})`, lineId: m.lineId, lineName: l.name,
       score, level: level(score), contributions, impactUSD: Math.round(impact), forecast: fc,
       explanation: anomaly
-        ? `${explanation} Anomaly detection: ${anomaly.metric} running ${anomaly.sigma.toFixed(2)}σ above baseline — early mechanical degradation signature.`
+        ? `${explanation} Anomaly detection: ${anomaly.metric} running ${anomaly.sigma.toFixed(2)}σ above baseline — early fouling/degradation signature.`
         : explanation,
       actions: actionsFor(contributions, drivers, `${m.name} (${m.id})`),
-      drivers, anomaly, history,
+      drivers, anomaly, disruption: classifyDisruption(id, contributions), history,
     });
   }
 

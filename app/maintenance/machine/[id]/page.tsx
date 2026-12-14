@@ -25,7 +25,10 @@ export default function MachineDetail() {
     <>
       <p><Link href="/maintenance">← Machine health</Link></p>
       <h1>{machine.name} <span className="muted" style={{ fontWeight: 400 }}>({machine.id})</span></h1>
-      <p className="sub">Line {machine.lineName} · {data.nowLabel} · risk <ScoreChip score={risk.score} level={risk.level} /></p>
+      <p className="sub">
+        {machine.lineName} unit · {data.nowLabel} · risk <ScoreChip score={risk.score} level={risk.level} />
+        {risk.disruption && <span className="badge hot" style={{ marginLeft: 8 }}>{risk.disruption.label}</span>}
+      </p>
 
       <div className="grid g2">
         <div className="card">

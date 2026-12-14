@@ -13,6 +13,19 @@ alerts are raised, and three role dashboards update live (3s polling). No traine
 the "ML Intelligence Engine" is a transparent statistical layer: z-score anomaly detection,
 weighted multi-factor risk scoring, EWMA + linear-trend forecasting. Every number is explainable.
 
+## Problem statement → implementation map
+
+| Problem statement asks | ProdGuard implements |
+|---|---|
+| Early signals across multiple operational inputs (downtime, material, quality, workforce, demand) | Six rolling indicators from all five streams: trip frequency, trip trend, spec drift, hydrogen/material runway, crew gap, cargo priority |
+| Disruptions detected after they impact output | Threshold alerts fire pre-impact (e.g. hydrogen runway breaching delivery ETA) + 24h shortfall forecast |
+| Dashboards don't explain what's next or recommend a response | Event feed (what happened) + forecast (what's next) + per-class action playbook (what to do) |
+| Prioritize risks based on business impact | impact $ = risk × throughput × product value × cargo priority; alerts ranked by dollars |
+| Root-cause identification delays | Every score decomposes into named factor contributions, printed on each alert |
+| Role-friendly insights for managers, supervisors, maintenance | Three role dashboards over one intelligence core |
+| Risk prioritization, recommended actions, NL explanations, escalation workflow | Impact board · action checklists per disruption class · Gemini/template explanations · NEW→ACKNOWLEDGED→ESCALATED→RESOLVED with audit trail |
+| Measurable operational value | $ exposure per shift, target-attainment KPI, projected shortfall per unit |
+
 ## Refinery disruption taxonomy
 
 Every alert is classified into an industry disruption class from its dominant risk factor plus the

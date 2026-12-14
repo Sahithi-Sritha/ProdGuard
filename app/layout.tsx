@@ -6,7 +6,7 @@ import Shell from "@/components/Shell";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const jbmono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jbmono", weight: ["400", "500"] });
 
-export const metadata: Metadata = { title: "PulseGuard — Petroleum Refinery Early Warning" };
+export const metadata: Metadata = { title: "ProdGuard — Petroleum Refinery Early Warning" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

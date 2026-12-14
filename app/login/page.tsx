@@ -71,7 +71,7 @@ export default function LoginPage() {
       <div style={{ width: "100%", maxWidth: 520 }}>
         <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 9, marginBottom: 22 }}>
           <span style={{ width: 9, height: 9, borderRadius: 9, background: "var(--accent)", boxShadow: "0 0 0 3px rgba(113,112,255,0.16)", display: "inline-block" }} />
-          <b style={{ color: "var(--ink)", fontSize: 14.5, letterSpacing: "-0.2px" }}>PulseGuard</b>
+          <b style={{ color: "var(--ink)", fontSize: 14.5, letterSpacing: "-0.2px" }}>ProdGuard</b>
           <span className="faint" style={{ fontSize: 12 }}>· Production Disruption Early Warning</span>
         </Link>
 

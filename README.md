@@ -1,4 +1,4 @@
-# ⚡ PulseGuard — AI-Enabled Production Disruption Early Warning System (Petroleum Refinery)
+# ⚡ ProdGuard — AI-Enabled Petroleum Refinery Early Warning System
 
 Manufacturing PS1 hackathon build. **Mock data streams in automatically**, disruptions fire,
 alerts are raised, and three role dashboards update live (3s polling). No trained ML models —
@@ -43,7 +43,7 @@ Decision Intelligence               impact scoring ($) · risk prioritization ·
         ↓
 LLM Explanation Layer               natural-language explanations · action summaries
         ↓                            (template engine today; LLM API is a drop-in swap in lib/engine.ts)
-PulseGuard Dashboard                Plant Manager · Production Supervisor · Maintenance Team
+ProdGuard Dashboard                Plant Manager · Production Supervisor · Maintenance Team
 ```
 
 ## Backend: Supabase swap-in

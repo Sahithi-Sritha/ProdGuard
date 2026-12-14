@@ -109,7 +109,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                 display: "inline-block", width: 8, height: 8, borderRadius: 9, background: "var(--accent)",
                 boxShadow: "0 0 0 3px rgba(113,112,255,0.18)",
               }} />
-              PulseGuard
+              ProdGuard
             </Link>
             <span className="badge">{ROLE_LABEL[role] ?? role}</span>
             {userEmail && <span className="faint mono" style={{ fontSize: 11 }}>{userEmail}</span>}

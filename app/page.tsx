@@ -28,7 +28,7 @@ export default function Landing() {
       <nav className="lnav">
         <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
           <span style={{ width: 9, height: 9, borderRadius: 9, background: "var(--accent)", boxShadow: "0 0 0 3px rgba(113,112,255,0.18)", display: "inline-block" }} />
-          <b style={{ color: "var(--ink)", fontSize: 14.5, letterSpacing: "-0.2px" }}>PulseGuard</b>
+          <b style={{ color: "var(--ink)", fontSize: 14.5, letterSpacing: "-0.2px" }}>ProdGuard</b>
           <span className="badge">Early Warning for Production</span>
         </div>
         <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
@@ -43,7 +43,7 @@ export default function Landing() {
         <h1>In a refinery, disruptions announce themselves <em>too late</em>.</h1>
         <p className="lead">
           A petroleum refinery runs continuously — distillation, hydrotreating, reforming,
-          blending — and every stage feeds the next. PulseGuard watches the plant's operational
+          blending — and every stage feeds the next. ProdGuard watches the plant's operational
           streams continuously, scores what is about to go wrong by the money it will cost, and
           hands each team the actions that change the outcome — hours before the shift report
           would even notice.
@@ -71,7 +71,7 @@ export default function Landing() {
             <ul>{PROBLEMS.map((p) => <li key={p}>{p}</li>)}</ul>
           </div>
           <div>
-            <h4 className="good">With PulseGuard</h4>
+            <h4 className="good">With ProdGuard</h4>
             <ul>{ANSWERS.map((a) => <li key={a} className="g">{a}</li>)}</ul>
           </div>
         </div>
@@ -117,14 +117,14 @@ export default function Landing() {
         <div className="card" style={{ marginTop: 10, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
           <p style={{ fontSize: 13.5, color: "var(--ink2)" }}>
             <b style={{ color: "var(--ink)" }}>The 90-second claim:</b> a traditional dashboard shows a 3,200-bbl shortfall at end of shift.
-            PulseGuard showed it at 9 AM — with the cause, the dollar impact, and three options.
+            ProdGuard showed it at 9 AM — with the cause, the dollar impact, and three options.
           </p>
           <Link className="btn primary" href="/login" style={{ flexShrink: 0 }}>Sign in →</Link>
         </div>
       </section>
 
       <footer className="lfoot">
-        <span className="faint" style={{ fontSize: 12 }}>⚡ PulseGuard — hackathon build · petroleum refinery early warning · synthetic data streams live</span>
+        <span className="faint" style={{ fontSize: 12 }}>⚡ ProdGuard — hackathon build · petroleum refinery early warning · synthetic data streams live</span>
         <span className="faint mono" style={{ fontSize: 11.5 }}>Fischbach &amp; Walsh, "Problem choice and decision trees", Cell 2024 · Supabase auth</span>
       </footer>
     </main>
